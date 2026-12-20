@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Responsive Internship Board</title>
+  <meta name="description" content="Search and filter fictional internship listings. Accessible and responsive.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#results">Skip to internship results</a>
+
+  <header class="site-header">
+    <div class="container">
+      <h1>Internship Board</h1>
+      <p class="lead">Find an internship that fits your skills. Press <kbd>/</kbd> to jump to search.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <form id="filters" class="filters" role="search" aria-label="Filter internships" novalidate>
+      <div class="field">
+        <label for="search">Search by title, company or skill</label>
+        <input type="search" id="search" name="search" placeholder="e.g. React, Design, Acme" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="domain">Domain</label>
+        <select id="domain" name="domain">
+          <option value="all">All domains</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="mode">Work mode</label>
+        <select id="mode" name="mode">
+          <option value="all">Any</option>
+          <option value="Remote">Remote</option>
+          <option value="Hybrid">Hybrid</option>
+          <option value="On-site">On-site</option>
+        </select>
+      </div>
+      <button type="reset" id="clear" class="btn btn-secondary">Clear filters</button>
+    </form>
+
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+
+    <section id="results" aria-label="Internship results" tabindex="-1">
+      <ul id="list" class="grid"></ul>
+
+      <div id="loading" class="state" hidden>Loading internships…</div>
+
+      <div id="empty" class="state" hidden>
+        <h2>No internships found</h2>
+        <p>Try a different keyword or clear the filters.</p>
+        <button type="button" id="empty-clear" class="btn">Clear filters</button>
+      </div>
+
+      <div id="error" class="state state-error" role="alert" hidden>
+        <h2>Something went wrong</h2>
+        <p>We couldn't load the internships. Please check your connection and try again.</p>
+        <button type="button" id="retry" class="btn">Try again</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container site-footer">
+    <p>All listings are fictional and made for practice.</p>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
